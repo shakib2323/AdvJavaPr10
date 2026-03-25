@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Online Electronic — Mobile View</title>
+<style>
+  /* --- Basic reset & fonts --- */
+  :root{
+    --whatsapp-green: #075E54;
+    --whatsapp-light: #25D366;
+    --bg: #e9f5ef;
+    --card: #ffffff;
+    --muted: #5b6b63;
+    --shadow: 0 6px 18px rgba(3, 18, 12, 0.08);
+    --glass: rgba(255,255,255,0.6);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg,var(--bg), #f6fbf9 60%);
+    -webkit-font-smoothing:antialiased;
+    color:#08322a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  /* --- App frame (phone-like) --- */
+  .phone {
+    width: 360px;
+    max-width:100%;
+    height: 720px;
+    background: linear-gradient(180deg,#f7fff9,#ffffff);
+    border-radius:26px;
+    box-shadow: 0 20px 60px rgba(2,30,20,0.18);
+    overflow:hidden;
+    border: 1px solid rgba(3,14,8,0.06);
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* --- Top bar like WhatsApp --- */
+  .topbar{
+    background: linear-gradient(90deg,var(--whatsapp-green), #0a7a6b);
+    color:white;
+    padding:12px 16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .topbar .avatar{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), rgba(255,255,255,0.05)), rgba(0,0,0,0.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:18px;
+    color:rgba(255,255,255,0.95);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12) inset;
+  }
+  .topbar .title{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+  }
+  .topbar .title .appname{font-size:16px;font-weight:700;letter-spacing:0.2px}
+  .topbar .title .status{font-size:12px;opacity:0.95}
+
+  .topbar .right-icons{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .circle{
+    width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.12);display:inline-flex;
+    align-items:center;justify-content:center;font-weight:700;color:white;font-size:14px;
+  }
+
+  /* --- content area --- */
+  .content{
+    padding:18px;
+    overflow:auto;
+    flex:1;
+  }
+
+  /* three boxes container */
+  .grid {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-top:6px;
+  }
+
+  /* each "card" styled like a message/contact tile */
+  .card{
+    background: var(--card);
+    border-radius:14px;
+    padding:14px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(3,14,8,0.04);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform: translateY(-4px); box-shadow: 0 22px 38px rgba(3,18,12,0.12); }
+
+  .card .pic{
+    width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,var(--glass),#f6faf8);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:var(--whatsapp-green);
+    border: 1px solid rgba(6,40,25,0.04);
+  }
+
+  .card .meta{
+    flex:1;
+  }
+  .card .meta .name{
+    font-weight:700;color:#073b31;margin-bottom:4px;
+    font-size:15px;
+  }
+  .card .meta .desc{
+    font-size:13px;color:var(--muted);
+    line-height:1.2;
+  }
+
+  .card .action{
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  }
+
+  /* big CTA button */
+  .btn{
+    display:inline-block;
+    background: linear-gradient(180deg,var(--whatsapp-light), #12b05a);
+    color:white;
+    padding:8px 12px;
+    border-radius:999px;
+    font-weight:700;
+    text-decoration:none;
+    font-size:13px;
+    box-shadow: 0 8px 18px rgba(18,128,74,0.16);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  /* subtle footer / helper text */
+  .helper{
+    margin-top:18px;text-align:center;color:var(--muted);font-size:13px;
+    opacity:0.95;padding:6px 10px;
+  }
+
+  /* small screens tweak */
+  @media (min-width:420px){
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+  <div class="phone" role="application" aria-label="Online Electronic - mobile view">
+    <header class="topbar">
+      <div class="avatar">OE</div>
+      <div class="title">
+        <div class="appname">Online Electronic</div>
+        <div class="status">Welcome! choose an option</div>
+      </div>
+
+      <div class="right-icons" aria-hidden="true">
+        <div class="circle">✓</div>
+        <div class="circle">⚙</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="grid" role="list">
+        <!-- Box 1 -->
+        <div class="card" role="listitem">
+          <div class="pic">A</div>
+          <div class="meta">
+            <div class="name">Admin Login</div>
+            <div class="desc">Sign in as administrator to manage products & orders.</div>
+          </div>
+          <div class="action">
+            <a class="btn" href="AdminLogin.html">Open</a>
+          </div>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="card" role="listitem">
+          <div class="pic">C</div>
+          <div class="meta">
+            <div class="name">Customer Login</div>
+            <div class="desc">Existing customers: access your account and buy products.</div>
+          </div>
+          <div class="action">
+            <a class="btn" href="CustomerLogin.html">Sign in</a>
+          </div>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="card" role="listitem">
+          <div class="pic">N</div>
+          <div class="meta">
+            <div class="name">New Customer</div>
+            <div class="desc">Create a new account to get started — quick and free.</div>
+          </div>
+          <div class="action">
+            <a class="btn" href="CustomerRegister.html">Register</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="helper">Tap a box to continue · Designed for mobile</div>
+    </main>
+  </div>
+</body>
+</html>

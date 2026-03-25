@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Login</title>
+
+<style>
+    body{
+        margin: 0;
+        padding: 0;
+        background: #e5f3ef;
+        font-family: "Segoe UI", Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    /* Login Card */
+    .login-box{
+        width: 330px;
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        text-align: center;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* Header */
+    .login-header{
+        background: #075E54;
+        color: white;
+        font-size: 22px;
+        font-weight: 700;
+        padding: 14px;
+        border-radius: 12px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+    }
+
+    /* Input Fields */
+    input[type="text"],
+    input[type="password"]{
+        width: 90%;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 10px;
+        border: 1px solid #b5b5b5;
+        font-size: 15px;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    input:focus{
+        border-color: #25D366;
+        box-shadow: 0 0 8px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Button */
+    input[type="submit"]{
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(90deg,#25D366,#12a24f);
+        color: white;
+        font-size: 17px;
+        font-weight: 700;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        margin-top: 14px;
+        box-shadow: 0 8px 20px rgba(18,160,74,0.3);
+        transition: 0.25s ease;
+    }
+
+    input[type="submit"]:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(18,160,74,0.35);
+    }
+
+</style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <div class="login-header">Customer Login</div>
+
+        <form action="clog" method="post">
+            <input type="text" name="cname" placeholder="Enter Username" required><br>
+            <input type="password" name="pword" placeholder="Enter Password" required><br>
+            <input type="submit" value="Login">
+        </form>
+    </div>
+
+</body>
+</html>
